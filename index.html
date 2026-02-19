@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Generator</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+input {
+    width: 80%;
+    max-width: 400px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 15px;
+    background: #ff9800;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e68900;
+}
+
+video {
+    margin-top: 20px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+}
+
+.message {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #ffeb3b;
+}
+
+.footer {
+    margin-top: 50px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>AI Video Generator</h1>
+    <p>Generate AI Videos Instantly</p>
+
+    <input type="text" id="prompt" placeholder="Enter your video idea...">
+    <br>
+    <button onclick="generateVideo()">Generate Video</button>
+
+    <div class="message" id="message"></div>
+    <video id="videoPlayer" controls></video>
+
+    <div class="footer">
+        © 2026 AI Video Generator
+    </div>
+</div>
+
+<script>
+let dailyLimit = 3;
+let usedToday = localStorage.getItem("usedToday");
+
+if (!usedToday) {
+    localStorage.setItem("usedToday", 0);
+}
+
+function generateVideo() {
+    let used = parseInt(localStorage.getItem("usedToday"));
+    let prompt = document.getElementById("prompt").value;
+
+    if (!prompt) {
+        document.getElementById("message").innerText = "Please enter a prompt.";
+        return;
+    }
+
+    if (used >= dailyLimit) {
+        document.getElementById("message").innerText = "Daily free limit reached. Upgrade to Pro.";
+        return;
+    }
+
+    document.getElementById("message").innerText = "Generating video...";
+
+    setTimeout(() => {
+        // Demo Video (Replace with real AI API later)
+        document.getElementById("videoPlayer").src = "https://www.w3schools.com/html/mov_bbb.mp4";
+
+        used++;
+        localStorage.setItem("usedToday", used);
+
+        document.getElementById("message").innerText =
+            "Video generated! Free uses left: " + (dailyLimit - used);
+
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
